@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#12061f" />
+  <meta name="description" content="Una pregunta muy importante para ti 💖" />
+  <title>¿Quieres ser mi novia? 💖</title>
+  <style>
+:root {
+  --rosa:       #ff5c8a;
+  --rosa-2:     #ff8fab;
+  --rosa-3:     #ffb3c6;
+  --dorado:     #ffd6a5;
+  --lila:       #b79bff;
+  --crema:      #fff6ef;
+  --tinta:      #4a1f33;
+  --texto:      #ffeff6;
+  --linea:      rgba(255, 255, 255, 0.14);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--texto);
+  background: #12061f;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 12% 0%,  #4a1140 0%, rgba(74, 17, 64, 0) 55%),
+    radial-gradient(110% 85% at 92% 8%,  #2b1150 0%, rgba(43, 17, 80, 0) 55%),
+    linear-gradient(180deg, #1b0a2b 0%, #12061f 45%, #09030f 100%);
+}
+
+.aura {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.aura-1 {
+  width: 70vmax; height: 70vmax;
+  left: -24vmax; top: -28vmax;
+  background: radial-gradient(circle, rgba(255, 77, 125, 0.55) 0%, rgba(255, 77, 125, 0) 62%);
+  animation: aura1 24s ease-in-out infinite alternate;
+}
+
+.aura-2 {
+  width: 60vmax; height: 60vmax;
+  right: -20vmax; top: 10vmax;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.45) 0%, rgba(139, 92, 246, 0) 62%);
+  animation: aura2 30s ease-in-out infinite alternate;
+}
+
+.aura-3 {
+  width: 65vmax; height: 65vmax;
+  left: 15vw; bottom: -34vmax;
+  background: radial-gradient(circle, rgba(255, 157, 110, 0.30) 0%, rgba(255, 157, 110, 0) 60%);
+  animation: aura3 36s ease-in-out infinite alternate;
+}
+
+@keyframes aura1 {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(8vw, 6vh, 0) scale(1.15); }
+}
+@keyframes aura2 {
+  from { transform: translate3d(0, 0, 0) scale(1.05); }
+  to   { transform: translate3d(-10vw, 12vh, 0) scale(0.9); }
+}
+@keyframes aura3 {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(10vw, -10vh, 0) scale(1.2); }
+}
+
+#cielo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vineta {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 100% at 50% 45%, rgba(0, 0, 0, 0) 45%, rgba(4, 0, 10, 0.55) 100%);
+}
+
+#corazonesAmbiente,
+#estela {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#corazonesAmbiente { z-index: 1; }
+#estela            { z-index: 30; }
+
+.corazon {
+  position: absolute;
+  bottom: -14vh;
+  left: var(--x, 50%);
+  font-size: var(--tam, 18px);
+  line-height: 1;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: subir var(--dur, 14s) linear var(--retraso, 0s) infinite;
+  filter: drop-shadow(0 0 8px rgba(255, 92, 138, 0.65));
+}
+
+@keyframes subir {
+  0%   { transform: translate3d(0, 0, 0) scale(0.6) rotate(0deg);      opacity: 0; }
+  10%  {                                                               opacity: 0.85; }
+  80%  {                                                               opacity: 0.4; }
+  100% { transform: translate3d(var(--dx, 20px), -118vh, 0) scale(1) rotate(var(--rot, 30deg)); opacity: 0; }
+}
+
+.chispa {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+  pointer-events: none;
+  color: #ffd6e5;
+  text-shadow: 0 0 10px rgba(255, 122, 168, 0.9);
+  animation: estelaVar 0.9s ease-out forwards;
+}
+
+@keyframes estelaVar {
+  0%   { opacity: 0.95; transform: translate(-50%, -50%) scale(0.6); }
+  100% { opacity: 0;
+         transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 20px)))
+                    scale(1.1) rotate(var(--rot, 0deg)); }
+}
+
+.corazon-pop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: popCorazon 1.3s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+@keyframes popCorazon {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+  15%  { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+  100% { opacity: 0;
+         transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -120px)))
+                    scale(0.85) rotate(var(--rot, 0deg)); }
+}
+
+.luz {
+  position: fixed;
+  top: 0; left: 0;
+  width: 380px; height: 380px;
+  margin: -190px 0 0 -190px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255, 92, 138, 0.16) 0%, rgba(255, 92, 138, 0) 70%);
+  transition: opacity 0.5s ease;
+  will-change: transform;
+}
+
+.luz.activa { opacity: 1; }
+
+.pantalla {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  padding: 28px 18px;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  z-index: 5;
+}
+
+.pantalla.activa {
+  display: flex;
+  animation: entrar 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.contenido {
+  margin: auto;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.etiqueta {
+  margin: 0 0 14px;
+  font-size: clamp(10px, 2.8vw, 12px);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--rosa-3);
+  opacity: 0.8;
+}
+
+.titulo {
+  margin: 0 0 16px;
+  font-size: clamp(31px, 8.6vw, 56px);
+  line-height: 1.06;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-shadow: 0 10px 46px rgba(255, 92, 138, 0.35);
+}
+
+.titulo-portada { margin-bottom: 14px; }
+
+.titulo-pequeno { font-size: clamp(25px, 6.6vw, 42px); }
+
+.resaltado {
+  background: linear-gradient(110deg, var(--rosa-2), var(--dorado) 55%, var(--rosa-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitulo {
+  margin: 0 0 34px;
+  max-width: 38ch;
+  font-size: clamp(14px, 4vw, 18px);
+  line-height: 1.55;
+  opacity: 0.78;
+}
+
+.pista {
+  margin: 24px 0 0;
+  min-height: 22px;
+  font-size: clamp(12px, 3.4vw, 14px);
+  letter-spacing: 0.02em;
+  color: var(--rosa-3);
+  opacity: 0.88;
+}
+
+.pista.suave { margin-top: 10px; opacity: 0.45; font-size: 12px; }
+
+.pista-no { max-width: 30ch; min-height: 44px; transition: opacity 0.3s; }
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  min-height: 72px;
+}
+
+.btn {
+  position: relative;
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  padding: 16px 36px;
+  border-radius: 999px;
+  font-size: clamp(16px, 4.4vw, 20px);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.01em;
+  transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1),
+              box-shadow 0.3s ease, background 0.3s ease,
+              left 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+              top 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.3s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 4px;
+}
+
+.btn-si {
+  background: linear-gradient(135deg, #ff4d7d, #ff8fab 70%, #ffb3c6);
+  box-shadow: 0 12px 34px rgba(255, 77, 125, 0.45),
+              inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform: scale(var(--escala, 1));
+}
+
+.btn-si:active { transform: scale(calc(var(--escala, 1) * 0.95)); }
+
+.btn-si:hover {
+  box-shadow: 0 16px 46px rgba(255, 77, 125, 0.65),
+              inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-grande { padding: 17px 42px; }
+
+.btn-fantasma {
+  margin-top: 22px;
+  padding: 12px 26px;
+  font-size: clamp(13px, 3.6vw, 15px);
+  font-weight: 600;
+  color: var(--texto);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--linea);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.btn-fantasma:hover { background: rgba(255, 255, 255, 0.14); }
+
+.btn-no {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transform: scale(var(--escala-no, 1));
+}
+
+.btn-no:hover { background: rgba(255, 255, 255, 0.16); }
+
+.btn-no.huyendo {
+  position: fixed;
+  z-index: 40;
+  margin: 0;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+}
+
+.carta-cerrada {
+  position: relative;
+  width: min(190px, 46vw);
+  aspect-ratio: 1 / 0.72;
+  margin: 6px 0 34px;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #ff7aa2, #d8336a 70%, #a91d50);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  animation: respirar 4.4s ease-in-out infinite;
+}
+
+.carta-cerrada::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 55%);
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+}
+
+.carta-lacre {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #ffe6ec, #ff4d7d 55%, #b81f4d);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 26px rgba(255, 77, 125, 0.6);
+}
+
+@keyframes respirar {
+  0%, 100% { transform: translateY(0) rotate(-2deg) scale(1); }
+  50%      { transform: translateY(-9px) rotate(2deg) scale(1.02); }
+}
+
+.brillo {
+  position: absolute;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 12px 4px rgba(255, 214, 165, 0.9);
+  opacity: 0;
+  animation: titilar 2.8s ease-in-out infinite;
+}
+
+.brillo.b1 { left: -16px; top: 18%;  animation-delay: 0.2s; }
+.brillo.b2 { right: -22px; top: 52%; animation-delay: 1.1s; }
+.brillo.b3 { left: 30%; bottom: -20px; animation-delay: 1.9s; }
+
+@keyframes titilar {
+  0%, 100% { opacity: 0; transform: scale(0.6); }
+  50%      { opacity: 1; transform: scale(1.1); }
+}
+
+.pantalla-fuegos { padding: 0; }
+.pantalla-fuegos.activa { background: #05010f; }
+
+#fuegos {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.contenido-fuegos {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  justify-content: center;
+  pointer-events: none;
+  padding: 24px;
+}
+
+.contenido-fuegos .btn { pointer-events: auto; }
+
+.texto-fuegos {
+  margin: 0;
+  padding: 0 14px;
+  font-size: clamp(24px, 7.4vw, 48px);
+  font-weight: 800;
+  line-height: 1.12;
+  text-align: center;
+  text-shadow: 0 0 34px rgba(255, 92, 138, 0.9), 0 0 70px rgba(255, 209, 102, 0.55);
+  animation: latido 1.3s ease-in-out infinite;
+}
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.035); }
+}
+
+#btnContinuar {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease, transform 0.5s ease, background 0.3s ease;
+}
+
+#btnContinuar.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sobre {
+  position: relative;
+  width: min(340px, 84vw);
+  height: min(226px, 56vw);
+  margin: 34px auto 0;
+  cursor: pointer;
+  perspective: 1200px;
+  animation: balanceo 3.6s ease-in-out infinite;
+  outline: none;
+  border-radius: 12px;
+  transition: transform 0.4s ease;
+}
+
+.sobre:focus-visible { outline: 2px solid var(--dorado); outline-offset: 14px; }
+.sobre.abierto { animation: none; }
+.sobre.abierto:hover { transform: none; }
+
+@keyframes balanceo {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  50%      { transform: translateY(-10px) rotate(1.2deg); }
+}
+
+.sobre-resplandor {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 92, 138, 0.35) 0%, rgba(255, 92, 138, 0) 68%);
+  opacity: 0.7;
+  animation: pulso 2.8s ease-in-out infinite;
+}
+
+@keyframes pulso {
+  0%, 100% { opacity: 0.45; transform: scale(0.95); }
+  50%      { opacity: 0.85; transform: scale(1.05); }
+}
+
+.sobre-cuerpo,
+.sobre-frente,
+.sobre-solapa {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.sobre-cuerpo {
+  top: 0;
+  height: 100%;
+  z-index: 1;
+  border-radius: 12px;
+  background: linear-gradient(158deg, #e1477a, #b02a58);
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+
+.sobre-carta {
+  position: absolute;
+  left: 5%;
+  bottom: 5%;
+  width: 90%;
+  height: 90%;
+  z-index: 2;
+  overflow: hidden;
+  padding: 20px 16px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fffaf5, #fdeee2);
+  color: var(--tinta);
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: left;
+  box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.28);
+  transform: translateY(0);
+  transition: transform 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.32s;
+}
+
+.sobre.abierto .sobre-carta { transform: translateY(-58%); }
+
+.carta-para {
+  margin: 0 0 6px;
+  font-size: clamp(12px, 3.2vw, 14px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b7426c;
+}
+
+.carta-linea {
+  margin: 0;
+  min-height: 2.4em;
+  font-size: clamp(14px, 3.9vw, 18px);
+  line-height: 1.45;
+}
+
+.carta-linea::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: #b7426c;
+  animation: parpadeoCursor 1s steps(2, start) infinite;
+}
+
+.carta-firma {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  font-size: clamp(11px, 3vw, 13px);
+  font-style: italic;
+  opacity: 0.7;
+}
+
+@keyframes parpadeoCursor { to { visibility: hidden; } }
+
+.sobre-frente {
+  top: 0;
+  height: 100%;
+  z-index: 3;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ff6d99, #e63a70);
+  clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.18) inset;
+}
+
+.sobre-solapa {
+  top: 0;
+  height: 56%;
+  z-index: 5;
+  background: linear-gradient(180deg, #ffc2d2, #ff7ea4);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sobre.abierto .sobre-solapa { transform: rotateX(-180deg); z-index: 1; }
+
+.sobre-sello {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #ffe8ee, #ff4d7d 55%, #b81f4d);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), 0 0 26px rgba(255, 77, 125, 0.45);
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.sobre.abierto .sobre-sello {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+}
+
+.contenido-galeria { max-width: 520px; padding-top: 10px; }
+
+.lista-fotos {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  margin: 10px 0 44px;
+}
+
+.polaroid {
+  position: relative;
+  width: 100%;
+  padding: 14px 14px 26px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fffaf5, #fdeee2);
+  color: var(--tinta);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  transform: translateY(36px) rotate(var(--rot, 0deg));
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.polaroid.visible {
+  opacity: 1;
+  transform: translateY(0) rotate(var(--rot, 0deg));
+}
+
+.polaroid.visible.tocando {
+  transition: transform 0.18s ease-out, opacity 0.8s ease;
+}
+
+.marco {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #efe3d6;
+}
+
+.marco img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.polaroid:hover .marco img { transform: scale(1.05); }
+
+.marco::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 40%);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06) inset;
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #ffd9e4, #ffeccf);
+  color: #b7426c;
+  font-size: 34px;
+}
+
+.placeholder small {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.mensaje {
+  margin: 18px 8px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(15px, 4.1vw, 18px);
+  line-height: 1.58;
+  text-align: center;
+}
+
+.cinta {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(255, 214, 165, 0.7);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  opacity: 0.9;
+}
+
+.final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 26px;
+}
+
+.mensaje-final {
+  margin: 0 0 26px;
+  font-size: clamp(30px, 9.6vw, 50px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 34px rgba(255, 92, 138, 0.8), 0 0 80px rgba(255, 214, 165, 0.35);
+}
+
+.final-texto {
+  margin: 18px 0 0;
+  min-height: 26px;
+  max-width: 30ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(15px, 4.2vw, 19px);
+  line-height: 1.5;
+  color: var(--dorado);
+}
+
+.final-texto.visible { animation: entrar 0.8s ease both; }
+
+.firma {
+  margin: 26px 0 12px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+
+.btn-musica {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: 16px;
+  z-index: 70;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  line-height: 1;
+  color: #fff;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.btn-musica:hover { background: rgba(255, 255, 255, 0.18); }
+.btn-musica:active { transform: scale(0.94); }
+.btn-musica:focus-visible { outline: 2px solid var(--dorado); outline-offset: 3px; }
+
+.btn-musica.sonando {
+  animation: ondas 1.8s ease-in-out infinite;
+  background: rgba(255, 92, 138, 0.28);
+}
+
+@keyframes ondas {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 92, 138, 0.55); }
+  50%      { box-shadow: 0 0 0 12px rgba(255, 92, 138, 0); }
+}
+
+@media (max-width: 380px) {
+  .btn { padding: 14px 26px; }
+  .botones { gap: 12px; }
+  .lista-fotos { gap: 26px; }
+  .sobre { height: min(200px, 54vw); }
+}
+
+@media (min-width: 900px) {
+  .contenido { max-width: 620px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura,
+  .corazon,
+  .carta-cerrada,
+  .brillo,
+  .sobre,
+  .sobre-resplandor,
+  .texto-fuegos,
+  .btn-musica.sonando { animation: none !important; }
+
+  .pantalla.activa { animation: none; }
+
+  .polaroid,
+  .sobre-carta,
+  .sobre-solapa { transition-duration: 0.2s; }
+
+  .carta-linea::after { animation: none; }
+}
+  </style>
+</head>
+<body>
+
+  <div class="fondo" aria-hidden="true">
+    <div class="aura aura-1"></div>
+    <div class="aura aura-2"></div>
+    <div class="aura aura-3"></div>
+    <canvas id="cielo"></canvas>
+    <div class="vineta"></div>
+  </div>
+
+  <div id="corazonesAmbiente" aria-hidden="true"></div>
+  <div id="estela" aria-hidden="true"></div>
+  <div class="luz" id="luz" aria-hidden="true"></div>
+
+  <button id="btnMusica" class="btn-musica" type="button"
+          aria-label="Activar o silenciar la música" title="Música">♪</button>
+
+  <section id="pantalla-inicio" class="pantalla activa">
+    <div class="contenido">
+      <p class="etiqueta">Para ti</p>
+      <h1 class="titulo titulo-portada">Tengo algo que<br /><span class="resaltado">decirte</span></h1>
+      <p class="subtitulo">Ábrelo con calma. Está hecho pensando en ti.</p>
+
+      <div class="carta-cerrada" aria-hidden="true">
+        <div class="carta-lacre">❤</div>
+        <span class="brillo b1"></span>
+        <span class="brillo b2"></span>
+        <span class="brillo b3"></span>
+      </div>
+
+      <button id="btnAbrir" class="btn btn-si btn-grande" type="button">Abrir mi carta 💌</button>
+      <p class="pista">Mejor con sonido 🎧</p>
+    </div>
+  </section>
+
+  <section id="pantalla-pregunta" class="pantalla">
+    <div class="contenido">
+      <p class="etiqueta">Y bueno…</p>
+      <h1 class="titulo">¿Quieres ser mi <span class="resaltado">novia</span>?</h1>
+      <p class="subtitulo">Llevo tiempo queriendo preguntártelo, y hoy es el día.</p>
+
+      <div class="botones">
+        <button id="btnSi" class="btn btn-si" type="button">Sí 💖</button>
+        <button id="btnNo" class="btn btn-no" type="button">No 😢</button>
+      </div>
+
+      <p id="pistaNo" class="pista pista-no" role="status" aria-live="polite"></p>
+      <p class="pista suave">Puedes tocar todo el fondo ✨</p>
+    </div>
+  </section>
+
+  <section id="pantalla-fuegos" class="pantalla pantalla-fuegos">
+    <canvas id="fuegos" aria-hidden="true"></canvas>
+    <div class="contenido contenido-fuegos">
+      <p class="texto-fuegos">¡Sabía que dirías que sí!</p>
+      <button id="btnContinuar" class="btn btn-fantasma" type="button">Seguir →</button>
+    </div>
+  </section>
+
+  <section id="pantalla-sobre" class="pantalla">
+    <div class="contenido">
+      <p class="etiqueta">Preparé algo más</p>
+      <h2 class="titulo titulo-pequeno">Un sobre con<br /><span class="resaltado">nosotros</span></h2>
+
+      <div id="sobre" class="sobre" role="button" tabindex="0" aria-label="Abrir el sobre con las fotos">
+        <div class="sobre-resplandor" aria-hidden="true"></div>
+        <div class="sobre-cuerpo"></div>
+        <div class="sobre-carta">
+          <p class="carta-para">Para ti</p>
+          <p class="carta-linea" id="cartaLinea"></p>
+          <span class="carta-firma">con todo mi ❤</span>
+        </div>
+        <div class="sobre-frente"></div>
+        <div class="sobre-solapa"></div>
+        <div class="sobre-sello" aria-hidden="true">❤</div>
+      </div>
+
+      <p class="pista">Toca el sobre</p>
+    </div>
+  </section>
+
+  <section id="pantalla-galeria" class="pantalla pantalla-galeria">
+    <div class="contenido contenido-galeria">
+      <p class="etiqueta">Nuestra historia</p>
+      <h2 class="titulo titulo-pequeno">Nosotros, en <span class="resaltado">fotos</span></h2>
+      <p class="subtitulo">Cada una tiene algo que quiero decirte.</p>
+
+      <div id="listaFotos" class="lista-fotos"></div>
+
+      <div class="final">
+        <p id="mensajeFinal" class="mensaje-final">Te amo ❤️</p>
+        <button id="btnFinal" class="btn btn-si" type="button">¿Y entonces…? 💞</button>
+        <p id="finalTexto" class="final-texto" role="status" aria-live="polite"></p>
+        <button id="btnFuegos" class="btn btn-fantasma" type="button">Ver los fuegos otra vez 🎆</button>
+        <p class="firma">Hecho con mucho amor, solo para ti</p>
+      </div>
+    </div>
+  </section>
+
+  <audio id="musica" src="music/musica.mp3" loop preload="auto"></audio>
+
+  <script>
+(function () {
+  'use strict';
+
+  var CONFIG = {
+    fotos: [
+      {
+        imagen: 'img/foto1.jpg',
+        mensaje: 'Desde que llegaste, hasta los días grises tienen color.'
+      },
+      {
+        imagen: 'img/foto2.jpg',
+        mensaje: 'Tu sonrisa es mi lugar favorito del mundo.'
+      },
+      {
+        imagen: 'img/foto3.jpg',
+        mensaje: 'Contigo hasta el silencio se siente bonito.'
+      },
+      {
+        imagen: 'img/foto4.jpg',
+        mensaje: 'Me encanta cómo se me acelera el corazón cuando me escribes.'
+      },
+      {
+        imagen: 'img/foto5.jpg',
+        mensaje: 'Eres la persona con la que quiero vivir mil momentos como este.'
+      },
+      {
+        imagen: 'img/foto6.jpg',
+        mensaje: 'Y si me lo preguntas otra vez… te diría que sí, mil veces.'
+      }
+    ],
+    mensajeFinal: 'Te amo ❤️',
+    textoFinal: 'Entonces ya es oficial: somos novios 💞',
+    frasesNo: [
+      'Mmm… el botón "No" no quiere que lo toques 🙈',
+      '¿En serio? Se está escapando…',
+      'Creo que hasta él sabe la respuesta ✨',
+      'Piénsalo bien… o no, mejor no lo pienses 😌',
+      'Ya casi ni se ve, ¿eh?',
+      'Ríndete, el destino ya está decidido 💘'
+    ]
+  };
+
+  function $(sel, raiz) { return (raiz || document).querySelector(sel); }
+  function azar(a, b) { return Math.random() * (b - a) + a; }
+  function elegir(lista) { return lista[Math.floor(Math.random() * lista.length)]; }
+
+  var MENOS_MOVIMIENTO = !!(window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var PUNTERO_FINO = !!(window.matchMedia &&
+    window.matchMedia('(pointer: fine)').matches);
+
+  function esMovil() { return window.innerWidth < 700; }
+
+  function irA(id) {
+    var nodos = document.querySelectorAll('.pantalla');
+    for (var i = 0; i < nodos.length; i++) {
+      var esDestino = nodos[i].id === id;
+      nodos[i].classList.toggle('activa', esDestino);
+      if (esDestino) nodos[i].scrollTop = 0;
+    }
+  }
+
+  var Cielo = (function () {
+    var canvas = null;
+    var ctx = null;
+    var estrellas = [];
+    var fugaz = null;
+    var W = 0, H = 0, dpr = 1;
+    var raf = null;
+    var t0 = performance.now();
+    var proximaFugaz = 4000;
+
+    var COLORES = ['255,255,255', '255,214,225', '255,236,200', '214,196,255'];
+
+    function redimensionar() {
+      if (!canvas || !ctx) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function crearEstrellas() {
+      estrellas = [];
+      var n = MENOS_MOVIMIENTO ? 50 : Math.round((W * H) / 9000);
+      n = Math.min(n, 200);
+
+      for (var i = 0; i < n; i++) {
+        estrellas.push({
+          x: Math.random() * W,
+          y: Math.random() * H * 0.95,
+          r: azar(0.4, 1.5),
+          fase: Math.random() * Math.PI * 2,
+          vel: azar(0.6, 1.8),
+          color: elegir(COLORES)
+        });
+      }
+    }
+
+    function pintar(t) {
+      if (!ctx) return;
+      var tiempo = (t - t0) / 1000;
+
+      ctx.clearRect(0, 0, W, H);
+
+      for (var i = 0; i < estrellas.length; i++) {
+        var e = estrellas[i];
+        var brillo = 0.35 + 0.65 * Math.abs(Math.sin(e.fase + tiempo * e.vel));
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(' + e.color + ',' + brillo.toFixed(3) + ')';
+        ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (e.r > 1.1) {
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(' + e.color + ',' + (brillo * 0.12).toFixed(3) + ')';
+          ctx.arc(e.x, e.y, e.r * 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      if (!MENOS_MOVIMIENTO && t > proximaFugaz && !fugaz) {
+        fugaz = {
+          x: azar(W * 0.1, W * 0.9),
+          y: azar(0, H * 0.35),
+          vx: azar(0.9, 1.4) * (Math.random() < 0.5 ? -1 : 1) * (esMovil() ? 4 : 6),
+          vy: azar(1.6, 2.6) * (esMovil() ? 3 : 4.4),
+          vida: 1
+        };
+        proximaFugaz = t + azar(5000, 11000);
+      }
+
+      if (fugaz) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,' + (fugaz.vida * 0.8).toFixed(3) + ')';
+        ctx.lineWidth = 1.4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(fugaz.x, fugaz.y);
+        ctx.lineTo(fugaz.x - fugaz.vx * 9, fugaz.y - fugaz.vy * 9);
+        ctx.stroke();
+        ctx.restore();
+
+        fugaz.x += fugaz.vx;
+        fugaz.y += fugaz.vy;
+        fugaz.vida -= 0.016;
+
+        if (fugaz.vida <= 0 || fugaz.y > H + 60 || fugaz.x < -80 || fugaz.x > W + 80) {
+          fugaz = null;
+        }
+      }
+    }
+
+    function bucle(t) {
+      pintar(t);
+      raf = requestAnimationFrame(bucle);
+    }
+
+    function iniciar() {
+      canvas = $('#cielo');
+      if (!canvas || !canvas.getContext) return;
+      ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      redimensionar();
+      crearEstrellas();
+
+      window.addEventListener('resize', function () {
+        redimensionar();
+        crearEstrellas();
+      });
+
+      if (MENOS_MOVIMIENTO) {
+        pintar(performance.now());
+        return;
+      }
+
+      if (!raf) raf = requestAnimationFrame(bucle);
+    }
+
+    return { iniciar: iniciar };
+  })();
+
+  function crearCorazonesAmbiente() {
+    var capa = $('#corazonesAmbiente');
+    if (!capa || MENOS_MOVIMIENTO) return;
+
+    var emojis = ['❤️', '💕', '💖', '✨', '💗', '🤍', '💞'];
+    var cantidad = esMovil() ? 11 : 20;
+
+    for (var i = 0; i < cantidad; i++) {
+      var c = document.createElement('span');
+      c.className = 'corazon';
+      c.textContent = elegir(emojis);
+      c.style.setProperty('--x', azar(0, 100).toFixed(1) + '%');
+      c.style.setProperty('--tam', azar(13, 28).toFixed(0) + 'px');
+      c.style.setProperty('--dur', azar(13, 26).toFixed(1) + 's');
+      c.style.setProperty('--retraso', azar(-20, 0).toFixed(1) + 's');
+      c.style.setProperty('--dx', azar(-70, 70).toFixed(0) + 'px');
+      c.style.setProperty('--rot', azar(-40, 40).toFixed(0) + 'deg');
+      capa.appendChild(c);
+    }
+  }
+
+  function iniciarEstela() {
+    if (MENOS_MOVIMIENTO) return;
+
+    var capa = $('#estela');
+    var luz = $('#luz');
+    var ultima = 0;
+    var x = window.innerWidth / 2;
+    var y = window.innerHeight / 2;
+    var pendiente = false;
+
+    function moverLuz() {
+      pendiente = false;
+      if (luz) luz.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    }
+
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+
+      x = e.clientX;
+      y = e.clientY;
+
+      if (luz) {
+        if (!luz.classList.contains('activa')) luz.classList.add('activa');
+        if (!pendiente) {
+          pendiente = true;
+          requestAnimationFrame(moverLuz);
+        }
+      }
+
+      if (!capa || !PUNTERO_FINO) return;
+
+      var ahora = performance.now();
+      if (ahora - ultima < 55) return;
+      ultima = ahora;
+
+      var chispa = document.createElement('span');
+      chispa.className = 'chispa';
+      chispa.textContent = elegir(['✦', '✧', '·', '♡', '✩']);
+      chispa.style.left = x + 'px';
+      chispa.style.top = y + 'px';
+      chispa.style.fontSize = azar(8, 15).toFixed(1) + 'px';
+      chispa.style.setProperty('--dx', azar(-26, 26).toFixed(0) + 'px');
+      chispa.style.setProperty('--dy', azar(-6, 30).toFixed(0) + 'px');
+      chispa.style.setProperty('--rot', azar(-70, 70).toFixed(0) + 'deg');
+      chispa.style.animationDelay = '0ms';
+      chispa.addEventListener('animationend', function () {
+        if (chispa.parentNode) chispa.parentNode.removeChild(chispa);
+      });
+      capa.appendChild(chispa);
+    }, { passive: true });
+
+    document.addEventListener('pointerdown', function (e) {
+      if (luz) {
+        if (!luz.classList.contains('activa')) luz.classList.add('activa');
+        x = e.clientX; y = e.clientY;
+        pendiente = true;
+        requestAnimationFrame(moverLuz);
+      }
+    }, { passive: true });
+  }
+
+  function estallidoDeCorazones(capa, x, y, cantidad) {
+    if (!capa) return;
+
+    var emojis = ['💖', '💕', '✨', '💗', '❤️', '💞', '🌸'];
+    for (var i = 0; i < cantidad; i++) {
+      var c = document.createElement('span');
+      c.className = 'corazon-pop';
+      c.textContent = elegir(emojis);
+      c.style.left = x + 'px';
+      c.style.top = y + 'px';
+      c.style.fontSize = azar(12, 28).toFixed(0) + 'px';
+      c.style.setProperty('--dx', azar(-95, 95).toFixed(0) + 'px');
+      c.style.setProperty('--dy', azar(-150, -60).toFixed(0) + 'px');
+      c.style.setProperty('--rot', azar(-90, 90).toFixed(0) + 'deg');
+      c.style.animationDelay = azar(0, 0.14).toFixed(2) + 's';
+      c.addEventListener('animationend', function () {
+        if (c.parentNode) c.parentNode.removeChild(c);
+      });
+      capa.appendChild(c);
+    }
+  }
+
+  function iniciarToques() {
+    if (MENOS_MOVIMIENTO) return;
+
+    var capa = $('#estela');
+    var ultima = 0;
+
+    document.addEventListener('pointerdown', function (e) {
+      var destino = e.target;
+      if (destino && destino.closest && destino.closest('button, .sobre, a, .polaroid')) return;
+
+      var ahora = performance.now();
+      if (ahora - ultima < 180) return;
+      ultima = ahora;
+
+      estallidoDeCorazones(capa, e.clientX, e.clientY, esMovil() ? 6 : 9);
+    }, { passive: true });
+  }
+
+  var Musica = (function () {
+    var audio = null;
+    var boton = null;
+    var disponible = true;
+
+    function pintarBoton() {
+      if (!boton) return;
+      var sonando = audio && !audio.paused;
+      boton.textContent = sonando ? '♫' : '♪';
+      boton.classList.toggle('sonando', !!sonando);
+    }
+
+    function iniciar() {
+      audio = $('#musica');
+      boton = $('#btnMusica');
+      if (!audio || !boton) return;
+
+      audio.volume = 0.7;
+
+      boton.addEventListener('click', function () {
+        if (!disponible) return;
+
+        if (audio.paused) {
+          var intento = audio.play();
+          if (intento && intento.catch) intento.catch(function () {});
+        } else {
+          audio.pause();
+        }
+      });
+
+      audio.addEventListener('play', pintarBoton);
+      audio.addEventListener('pause', pintarBoton);
+
+      audio.addEventListener('error', function () {
+        disponible = false;
+        boton.textContent = '♪';
+        boton.classList.remove('sonando');
+        boton.title = 'No se encontró music/musica.mp3';
+      });
+
+      pintarBoton();
+    }
+
+    function reproducir() {
+      if (!audio || !disponible) return;
+      try {
+        var intento = audio.play();
+        if (intento && intento.catch) intento.catch(function () {});
+      } catch (e) { /* el navegador bloqueó el audio */ }
+    }
+
+    return { iniciar: iniciar, reproducir: reproducir };
+  })();
+
+  var Fuegos = (function () {
+    var canvas = null;
+    var ctx = null;
+    var particulas = [];
+    var raf = null;
+    var activo = false;
+    var W = 0, H = 0, dpr = 1;
+    var finEn = 0;
+    var proxEstallido = 0;
+
+    var COLORES = ['#ff5c8a', '#ffd166', '#ffffff', '#ff2e63', '#ffb3c6',
+                   '#8be9fd', '#c77dff', '#ffd6a5'];
+
+    function redimensionar() {
+      if (!canvas || !ctx) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth || window.innerWidth;
+      H = canvas.clientHeight || window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function preparar() {
+      if (canvas && ctx) return true;
+      canvas = $('#fuegos');
+      if (!canvas || !canvas.getContext) return false;
+      ctx = canvas.getContext('2d');
+      if (!ctx) return false;
+
+      redimensionar();
+      window.addEventListener('resize', function () {
+        if (canvas && ctx) redimensionar();
+      });
+      return true;
+    }
+
+    function puntoCorazon(t, escala) {
+      return {
+        x: 16 * Math.pow(Math.sin(t), 3) * escala,
+        y: -(13 * Math.cos(t) - 5 * Math.cos(2 * t) -
+             2 * Math.cos(3 * t) - Math.cos(4 * t)) * escala
+      };
+    }
+
+    function estallidoRadial(x, y, colorBase, potencia) {
+      var n = MENOS_MOVIMIENTO ? 28 : 76;
+
+      for (var i = 0; i < n; i++) {
+        var angulo = Math.random() * Math.PI * 2;
+        var vel = potencia * azar(0.32, 1.15);
+
+        particulas.push({
+          x: x, y: y,
+          vx: Math.cos(angulo) * vel,
+          vy: Math.sin(angulo) * vel,
+          vida: 1,
+          decaimiento: azar(0.008, 0.014),
+          color: Math.random() < 0.7 ? colorBase : elegir(COLORES),
+          tam: azar(1.1, 2.7),
+          estela: true
+        });
+      }
+    }
+
+    function estallidoCorazon(x, y, colorBase, escala) {
+      var n = MENOS_MOVIMIENTO ? 40 : 96;
+
+      for (var i = 0; i < n; i++) {
+        var t = (i / n) * Math.PI * 2;
+        var p = puntoCorazon(t, escala);
+        var ruido = azar(0.86, 1.14);
+
+        particulas.push({
+          x: x, y: y,
+          vx: (p.x * ruido) / 22,
+          vy: (p.y * ruido) / 22,
+          vida: 1,
+          decaimiento: azar(0.006, 0.011),
+          color: Math.random() < 0.8 ? colorBase : elegir(COLORES),
+          tam: azar(1.4, 2.8),
+          estela: true
+        });
+      }
+    }
+
+    function estallido(chanceCorazon) {
+      var x = azar(W * 0.16, W * 0.84);
+      var y = azar(H * 0.12, H * 0.5);
+      var color = elegir(COLORES);
+
+      if (chanceCorazon) {
+        estallidoCorazon(x, y, color, azar(0.8, 1.25));
+      } else {
+        estallidoRadial(x, y, color, azar(1.8, 3.4));
+      }
+
+      var doradas = MENOS_MOVIMIENTO ? 6 : 18;
+      for (var i = 0; i < doradas; i++) {
+        var a = Math.random() * Math.PI * 2;
+        particulas.push({
+          x: x, y: y,
+          vx: Math.cos(a) * azar(0.2, 0.9),
+          vy: Math.sin(a) * azar(0.2, 0.9),
+          vida: 1,
+          decaimiento: azar(0.016, 0.028),
+          color: '#ffe9b8',
+          tam: azar(0.8, 1.8),
+          estela: false
+        });
+      }
+
+      if (particulas.length > 1800) {
+        particulas.splice(0, particulas.length - 1800);
+      }
+    }
+
+    function animar(t) {
+      if (!activo || !ctx) return;
+
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = 'rgba(5, 1, 15, 0.20)';
+      ctx.fillRect(0, 0, W, H);
+
+      if (t > proxEstallido && t < finEn) {
+        estallido(true);
+        proxEstallido = t + azar(260, 640);
+      }
+
+      ctx.globalCompositeOperation = 'lighter';
+
+      for (var i = particulas.length - 1; i >= 0; i--) {
+        var p = particulas[i];
+
+        p.vx *= 0.988;
+        p.vy = p.vy * 0.988 + 0.028;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vida -= p.decaimiento;
+
+        if (p.vida <= 0 || p.y > H + 60) {
+          particulas.splice(i, 1);
+          continue;
+        }
+
+        var alfa = Math.max(0, p.vida);
+
+        ctx.globalAlpha = alfa;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.tam * (0.35 + alfa * 0.95), 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.globalAlpha = alfa * 0.28;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.tam * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+
+      raf = requestAnimationFrame(animar);
+    }
+
+    function iniciar(duracion) {
+      if (!preparar()) return;
+
+      activo = true;
+      particulas = [];
+      redimensionar();
+
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#05010f';
+      ctx.fillRect(0, 0, W, H);
+
+      var t0 = performance.now();
+      finEn = t0 + duracion;
+      proxEstallido = t0;
+
+      estallidoCorazon(W / 2, H * 0.38, '#ff5c8a', 1.2);
+
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(animar);
+    }
+
+    function detener() {
+      activo = false;
+      if (raf) cancelAnimationFrame(raf);
+      raf = null;
+      particulas = [];
+    }
+
+    return { iniciar: iniciar, detener: detener };
+  })();
+
+  var Pregunta = (function () {
+    var btnNo = null;
+    var btnSi = null;
+    var pista = null;
+    var intentos = 0;
+    var ultimaHuida = 0;
+
+    function moverBoton(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+
+      var ahora = Date.now();
+      if (ahora - ultimaHuida < 200) return;
+      ultimaHuida = ahora;
+
+      var r = btnNo.getBoundingClientRect();
+      var ancho = r.width;
+      var alto = r.height;
+
+      if (!btnNo.classList.contains('huyendo')) {
+        btnNo.style.left = r.left + 'px';
+        btnNo.style.top = r.top + 'px';
+        btnNo.classList.add('huyendo');
+      }
+
+      var margen = 12;
+      var maxX = Math.max(margen, window.innerWidth - ancho - margen);
+      var maxY = Math.max(margen, window.innerHeight - alto - margen);
+
+      var mejor = { x: margen, y: margen };
+      var mejorDist = -1;
+      var deseada = Math.min(window.innerWidth, window.innerHeight) * 0.45;
+
+      for (var i = 0; i < 24; i++) {
+        var tx = azar(margen, maxX);
+        var ty = azar(margen, maxY);
+        var d = Math.sqrt(Math.pow(tx - r.left, 2) + Math.pow(ty - r.top, 2));
+        if (d > mejorDist) { mejorDist = d; mejor.x = tx; mejor.y = ty; }
+        if (d >= deseada) break;
+      }
+
+      btnNo.style.left = mejor.x + 'px';
+      btnNo.style.top = mejor.y + 'px';
+
+      intentos++;
+
+      btnNo.style.setProperty('--escala-no', String(Math.max(0.52, 1 - intentos * 0.07)));
+      btnSi.style.setProperty('--escala', String(Math.min(1.6, 1 + intentos * 0.05)));
+
+      var textos = ['No 😢', '¿Seguro?', '¿En serio?', 'Piénsalo…', 'Ya di sí 🙃', '¡No se puede!'];
+      btnNo.textContent = textos[Math.min(intentos, textos.length - 1)];
+
+      if (pista) {
+        pista.style.opacity = '0';
+        var frase = CONFIG.frasesNo[Math.min(intentos - 1, CONFIG.frasesNo.length - 1)];
+        window.setTimeout(function () {
+          if (!pista) return;
+          pista.textContent = frase;
+          pista.style.opacity = '1';
+        }, 180);
+      }
+    }
+
+    function iniciar() {
+      btnNo = $('#btnNo');
+      btnSi = $('#btnSi');
+      pista = $('#pistaNo');
+      if (!btnNo || !btnSi) return;
+
+      var eventos = ['pointerdown', 'mousedown', 'touchstart', 'click'];
+      for (var i = 0; i < eventos.length; i++) {
+        btnNo.addEventListener(eventos[i], moverBoton, { passive: false });
+      }
+
+      document.addEventListener('pointermove', function (e) {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+
+        var r = btnNo.getBoundingClientRect();
+        var cx = r.left + r.width / 2;
+        var cy = r.top + r.height / 2;
+        var dist = Math.sqrt(Math.pow(e.clientX - cx, 2) + Math.pow(e.clientY - cy, 2));
+
+        if (dist < Math.max(r.width, r.height) * 0.85 + 26) {
+          moverBoton(null);
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', function () {
+        if (!btnNo.classList.contains('huyendo')) return;
+        var r = btnNo.getBoundingClientRect();
+        var maxX = Math.max(12, window.innerWidth - r.width - 12);
+        var maxY = Math.max(12, window.innerHeight - r.height - 12);
+        btnNo.style.left = Math.min(Math.max(12, r.left), maxX) + 'px';
+        btnNo.style.top = Math.min(Math.max(12, r.top), maxY) + 'px';
+      });
+
+      btnNo.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          moverBoton(null);
+        }
+      });
+
+      btnSi.addEventListener('click', function () {
+        var capa = $('#estela');
+        if (capa) {
+          var r = btnSi.getBoundingClientRect();
+          estallidoDeCorazones(capa, r.left + r.width / 2, r.top + r.height / 2, 12);
+        }
+        comenzar();
+      });
+    }
+
+    return { iniciar: iniciar };
+  })();
+
+  var temporizadorFuegos = null;
+
+  function comenzar() {
+    Musica.reproducir();
+    irA('pantalla-fuegos');
+    Fuegos.iniciar(4800);
+
+    var btnContinuar = $('#btnContinuar');
+    if (btnContinuar) {
+      btnContinuar.classList.remove('visible');
+      window.setTimeout(function () { btnContinuar.classList.add('visible'); }, 1300);
+    }
+
+    if (temporizadorFuegos) window.clearTimeout(temporizadorFuegos);
+    temporizadorFuegos = window.setTimeout(pasarAlSobre, 4900);
+  }
+
+  function pasarAlSobre() {
+    if (temporizadorFuegos) window.clearTimeout(temporizadorFuegos);
+    temporizadorFuegos = null;
+    Fuegos.detener();
+    irA('pantalla-sobre');
+  }
+
+  function escribirTexto(elemento, texto, terminado) {
+    if (!elemento) { if (terminado) terminado(); return; }
+
+    if (MENOS_MOVIMIENTO) {
+      elemento.textContent = texto;
+      if (terminado) terminado();
+      return;
+    }
+
+    elemento.textContent = '';
+    var i = 0;
+    var plazo = window.setInterval(function () {
+      elemento.textContent = texto.slice(0, i + 1);
+      i++;
+      if (i >= texto.length) {
+        window.clearInterval(plazo);
+        if (terminado) terminado();
+      }
+    }, 42);
+  }
+
+  function configurarSobre() {
+    var sobre = $('#sobre');
+    if (!sobre) return;
+
+    var abierto = false;
+
+    function abrir() {
+      if (abierto) return;
+      abierto = true;
+
+      sobre.classList.add('abierto');
+
+      var linea = $('#cartaLinea');
+      escribirTexto(linea, 'Todavía hay algo más…', function () {
+        window.setTimeout(function () { irA('pantalla-galeria'); }, 1100);
+      });
+
+      window.setTimeout(function () {
+        if (!sobre.classList.contains('abierto')) return;
+        var galeria = $('#pantalla-galeria');
+        if (galeria && !galeria.classList.contains('activa')) {
+          irA('pantalla-galeria');
+        }
+      }, 5200);
+    }
+
+    sobre.addEventListener('click', abrir);
+    sobre.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        abrir();
+      }
+    });
+  }
+
+  function crearPolaroid(foto, indice) {
+    var tarjeta = document.createElement('article');
+    tarjeta.className = 'polaroid';
+    tarjeta.style.setProperty('--rot', (indice % 2 === 0 ? -1.6 : 1.6) + 'deg');
+
+    var cinta = document.createElement('span');
+    cinta.className = 'cinta';
+    cinta.setAttribute('aria-hidden', 'true');
+
+    var marco = document.createElement('div');
+    marco.className = 'marco';
+
+    var img = document.createElement('img');
+    img.alt = 'Nuestra foto ' + (indice + 1);
+    img.loading = 'lazy';
+    img.decoding = 'async';
+
+    img.addEventListener('error', function () {
+      while (marco.firstChild) marco.removeChild(marco.firstChild);
+
+      var ph = document.createElement('div');
+      ph.className = 'placeholder';
+
+      var corazon = document.createElement('span');
+      corazon.textContent = '❤';
+      corazon.setAttribute('aria-hidden', 'true');
+
+      var texto = document.createElement('small');
+      texto.textContent = 'Aquí va nuestra foto';
+
+      ph.appendChild(corazon);
+      ph.appendChild(texto);
+      marco.appendChild(ph);
+    });
+
+    img.src = (foto && foto.imagen) ? foto.imagen : '';
+    marco.appendChild(img);
+
+    var mensaje = document.createElement('p');
+    mensaje.className = 'mensaje';
+    mensaje.textContent = (foto && foto.mensaje) ? foto.mensaje : '';
+
+    tarjeta.appendChild(cinta);
+    tarjeta.appendChild(marco);
+    tarjeta.appendChild(mensaje);
+
+    if (PUNTERO_FINO && !MENOS_MOVIMIENTO) {
+      var raf = false;
+      var rx = 0, ry = 0;
+
+      tarjeta.addEventListener('pointermove', function (e) {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        var r = tarjeta.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+
+        rx = (-py * 7).toFixed(2);
+        ry = (px * 9).toFixed(2);
+        tarjeta.classList.add('tocando');
+
+        if (!raf) {
+          raf = true;
+          requestAnimationFrame(function () {
+            raf = false;
+            tarjeta.style.transform =
+              'rotate(var(--rot)) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateZ(6px)';
+          });
+        }
+      });
+
+      tarjeta.addEventListener('pointerleave', function () {
+        tarjeta.classList.remove('tocando');
+        tarjeta.style.transform = '';
+      });
+    }
+
+    marco.addEventListener('click', function () {
+      var capa = $('#estela');
+      var r = marco.getBoundingClientRect();
+      estallidoDeCorazones(
+        capa,
+        r.left + r.width / 2,
+        r.top + r.height * 0.55,
+        esMovil() ? 5 : 7
+      );
+    });
+
+    return tarjeta;
+  }
+
+  function construirGaleria() {
+    var contenedor = $('#listaFotos');
+    if (!contenedor) return;
+
+    var fotos = (CONFIG && CONFIG.fotos) || [];
+    for (var i = 0; i < fotos.length; i++) {
+      contenedor.appendChild(crearPolaroid(fotos[i], i));
+    }
+
+    var tarjetas = contenedor.querySelectorAll('.polaroid');
+
+    if ('IntersectionObserver' in window) {
+      var observador = new IntersectionObserver(function (entradas) {
+        for (var j = 0; j < entradas.length; j++) {
+          if (entradas[j].isIntersecting) {
+            entradas[j].target.classList.add('visible');
+            observador.unobserve(entradas[j].target);
+          }
+        }
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      for (var k = 0; k < tarjetas.length; k++) observador.observe(tarjetas[k]);
+    } else {
+      for (var m = 0; m < tarjetas.length; m++) tarjetas[m].classList.add('visible');
+    }
+
+    var final = $('#mensajeFinal');
+    if (final) final.textContent = CONFIG.mensajeFinal || 'Te amo ❤️';
+  }
+
+  function configurarFinal() {
+    var btnFinal = $('#btnFinal');
+    var texto = $('#finalTexto');
+
+    if (btnFinal) {
+      btnFinal.addEventListener('click', function () {
+        btnFinal.disabled = true;
+        btnFinal.style.opacity = '0.5';
+        btnFinal.style.cursor = 'default';
+
+        var capa = $('#estela');
+        var r = btnFinal.getBoundingClientRect();
+        estallidoDeCorazones(capa, r.left + r.width / 2, r.top + r.height / 2, 22);
+        window.setTimeout(function () {
+          estallidoDeCorazones(capa, r.left + r.width / 2, r.top - 30, 14);
+        }, 260);
+
+        if (texto) {
+          texto.textContent = CONFIG.textoFinal || 'Entonces ya es oficial 💞';
+          texto.classList.remove('visible');
+          void texto.offsetWidth;
+          texto.classList.add('visible');
+        }
+      });
+    }
+
+    var btnFuegos = $('#btnFuegos');
+    if (btnFuegos) {
+      btnFuegos.addEventListener('click', function () {
+        irA('pantalla-fuegos');
+        Fuegos.iniciar(3600);
+
+        var btnContinuar = $('#btnContinuar');
+        if (btnContinuar) {
+          btnContinuar.classList.remove('visible');
+          window.setTimeout(function () { btnContinuar.classList.add('visible'); }, 1100);
+        }
+
+        if (temporizadorFuegos) window.clearTimeout(temporizadorFuegos);
+        temporizadorFuegos = window.setTimeout(function () {
+          Fuegos.detener();
+          irA('pantalla-galeria');
+        }, 3700);
+      });
+    }
+  }
+
+  function iniciar() {
+    Cielo.iniciar();
+    crearCorazonesAmbiente();
+    iniciarEstela();
+    iniciarToques();
+    Musica.iniciar();
+    Pregunta.iniciar();
+    configurarSobre();
+    construirGaleria();
+    configurarFinal();
+
+    var btnAbrir = $('#btnAbrir');
+    if (btnAbrir) {
+      btnAbrir.addEventListener('click', function () {
+        Musica.reproducir();
+        irA('pantalla-pregunta');
+      });
+    }
+
+    var btnContinuar = $('#btnContinuar');
+    if (btnContinuar) btnContinuar.addEventListener('click', pasarAlSobre);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciar);
+  } else {
+    iniciar();
+  }
+})();
+  </script>
+</body>
+</html>
